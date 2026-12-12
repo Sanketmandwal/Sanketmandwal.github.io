@@ -1,0 +1,50 @@
+.project-dex { padding-block:clamp(42px,6vw,88px); border-bottom:1px solid #293746; }
+.dex-device { margin-top:clamp(22px,3vw,40px); border:1px solid #79474d; border-radius:14px 5px 14px 5px; background:#241d26; padding:0 5px 5px; }
+.dex-rail { display:flex; align-items:center; gap:6px; height:43px; padding-inline:13px; }
+.dex-rail i { width:6px; height:6px; border-radius:50%; background:#de827c; }
+.dex-rail i:nth-child(3) { background:#dbc574; } .dex-rail i:nth-child(4) { background:#82baa7; }
+.dex-rail .dex-lens { width:24px; height:24px; border:3px solid #8ca2ac; outline:1px solid #070e19; margin-right:6px; background:radial-gradient(circle at 35% 27%,#cbf5ff 0 10%,#50c9ea 16%,#21658d 65%); animation:dex-scan .55s ease-out; }
+@keyframes dex-scan { from {box-shadow:0 0 12px #38bdf8a8} to {box-shadow:0 0 0 transparent} }
+.dex-rail span { width:46px; height:5px; margin-left:auto; background:repeating-linear-gradient(115deg,#915158 0 3px,transparent 3px 7px); }
+.dex-body { display:grid; grid-template-columns:minmax(205px,.82fr) minmax(0,2.2fr); background:#0d1521; border:1px solid #3a3f4a; border-radius:7px 2px 9px 3px; }
+.dex-index { padding:clamp(14px,2vw,26px); background:#111a27; border-right:1px solid #34404c; min-width:0; border-radius:inherit; }
+.dex-index h3,.dex-empty h3 { font:650 22px var(--font-heading); letter-spacing:-.04em; }
+.dex-search,.dex-category select { width:100%; background:#0a111c; border:1px solid #485462; border-radius:4px; color:var(--color-ink); }
+.dex-search { display:flex; align-items:center; gap:8px; padding-inline:10px; margin:16px 0 10px; }
+.dex-search:focus-within { outline:2px solid var(--color-electric); } .dex-search svg {flex:none;color:var(--color-muted)}
+.dex-search input { width:100%; min-width:0; min-height:44px; outline:none; font-size:14px; }
+.dex-category { display:block; font-size:12px; color:var(--color-muted); }
+.dex-category select { display:block; min-height:44px; padding:8px; margin-top:4px; font-size:14px; }
+.dex-clear,.dex-empty button { color:var(--color-electric); min-height:44px; text-decoration:underline; cursor:pointer; font-size:13px; }
+.dex-list { margin:16px 0 6px; max-height:350px; overflow:auto; padding:4px; }
+.dex-list button { position:relative; padding:10px; width:100%; text-align:left; display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:0 8px; border-left:2px solid #35414d; cursor:pointer; }
+.dex-list button[aria-pressed=true] { background:#25252a; border-color:#ffcb05; }
+.dex-list button span,.dex-label { font:8px/1.8 var(--font-game); color:#d8c686; }
+.dex-list strong { font:650 17px var(--font-heading); } .dex-list small { grid-column:2; font-size:12px; color:var(--color-muted); } .dex-list button svg { position:absolute;right:2px;top:4px; }
+.dex-step,.dex-gallery-controls,.dex-thumbs,.dex-links,.dex-actions {display:flex;align-items:center;gap:8px}
+.dex-step { justify-content:space-between; border-top:1px solid #35414d; padding-top:6px; color:var(--color-muted); font-size:12px; }
+.dex-step button,.dex-gallery-controls button,.dex-screen button,.dex-lightbox button,.dex-case header button { display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer;border-radius:4px; }
+.project-dex button:disabled { opacity:.35; cursor:default; }
+.dex-entry { min-width:0; padding:clamp(12px,2.4vw,30px); }
+.dex-screen,.dex-cover { aspect-ratio:2.05; position:relative; border:1px solid #485967; background:#090f19; border-radius:5px; }
+.dex-screen > img { width:100%;height:100%;object-fit:contain; }
+.dex-screen button { position:absolute;bottom:5px;right:5px;background:#101825ee; color:white; }
+.dex-gallery-controls { justify-content:center; } .dex-thumbs {gap:4px} .dex-thumbs button {padding:3px;} .dex-thumbs img {width:40px;height:24px;object-fit:contain;border:1px solid #566373;border-radius:2px}
+.dex-thumbs [aria-pressed=true] img {outline:2px solid var(--color-yellow);}
+.dex-cover { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background-color:#15212d;background-image:radial-gradient(#536a7b66 1px,transparent 1px);background-size:12px 12px;color:#d9e8ed;margin-bottom:18px; }
+.dex-cover strong { font:600 24px var(--font-heading); } .dex-cover span {font-size:12px;}
+.dex-copy h3,.dex-case h3 { font:650 clamp(29px,3.5vw,46px)/1.1 var(--font-heading);letter-spacing:-.055em;margin:5px 0; }
+.dex-copy > p:not(.dex-label),.dex-case p,.dex-case li,.dex-features { color:#c2ceda; font-size:14px;line-height:1.6; }
+.dex-copy > .dex-tagline { font:550 17px var(--font-heading)!important; color:#e6edf1!important; margin:5px 0 8px; }
+.dex-tags { display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 16px; } .dex-tags li { font-size:11px;color:#a8d7e6;background:#142731;border:1px solid #344d59;border-radius:3px;padding:2px 7px; }
+.dex-copy h4,.dex-case h4 { font:650 17px var(--font-heading);margin-bottom:5px; }
+.dex-features,.dex-case ul { list-style:disc;padding-left:18px; } .dex-features li::marker {color:#c88b86}
+.dex-actions { flex-wrap:wrap;border-top:1px solid #34404c;padding-top:15px;margin-top:18px;gap:8px 18px; }
+.dex-links { flex-wrap:wrap;gap:14px; } .dex-links a { display:flex;align-items:center;gap:4px;min-height:44px;color:#a9ddf2;font-size:13px; }
+.dex-case,.dex-lightbox { position:fixed;inset:0;margin:auto;max-height:85dvh;overflow:auto;border:1px solid #806067;border-top:3px solid #d56b70;border-radius:8px;background:var(--color-surface);color:var(--color-ink);padding:clamp(15px,3vw,30px);width:min(620px,92vw); }
+.dex-case::backdrop,.dex-lightbox::backdrop { background:#030812ce; }
+.dex-case header,.dex-lightbox header {display:flex;align-items:start;justify-content:space-between;gap:15px;}
+.dex-case section { border-top:1px solid #354250;padding-top:13px;margin-top:13px; }
+.dex-case .dex-links {margin-top:15px} .dex-lightbox {width:min(1100px,95vw)} .dex-lightbox img {display:block;max-height:65dvh;width:100%;object-fit:contain;}
+.dex-empty { display:grid;align-content:center;justify-items:start;gap:8px;padding:24px;min-height:220px; } .dex-empty p {color:var(--color-muted);}
+@media(max-width:760px){ .dex-body {grid-template-columns:minmax(0,1fr)} .dex-index {border-right:0;border-bottom:1px solid #35414d} .dex-list {display:flex;gap:6px;max-height:150px;flex-wrap:wrap} .dex-list li {flex:1 1 120px} .dex-step {justify-content:center;} .dex-entry {padding:14px} }
