@@ -1,0 +1,75 @@
+@import '@fontsource/press-start-2p/latin-400.css';
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@theme {
+  --color-midnight: #080E1B;
+  --color-surface: #111827;
+  --color-yellow: #FFCB05;
+  --color-pokedex: #EF4444;
+  --color-electric: #38BDF8;
+  --color-ink: #F4F6FA;
+  --color-muted: #ACB9CA;
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-heading: 'Space Grotesk Variable', sans-serif;
+  --font-game: 'Press Start 2P', monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-midnight);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top right, var(--color-surface), transparent 65%);
+  }
+
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-midnight);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-electric);
+    outline-offset: 4px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset: 1rem auto auto 1rem;
+  transform: translateY(calc(-100% - 2rem));
+  padding: 0.65rem 1rem;
+  background: var(--color-surface);
+}
+
+.skip-link:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

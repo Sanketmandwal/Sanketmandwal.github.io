@@ -1,0 +1,95 @@
+.rotom-roamer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 9;
+  width: clamp(68px, 7vw, 92px);
+  user-select: none;
+}
+.rotom-roamer[data-behavior="hidden"], .rotom-roamer[data-behavior="chatting"] { visibility: hidden; pointer-events: none; }
+.rotom-launcher {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 2px;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 12px;
+
+}
+.rotom-float { display: grid; position: relative; isolation: isolate; width: 88%; pointer-events: none; }
+.rotom-aura { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse, #38bdf83a, transparent 70%); }
+.rotom-launcher img { transform: rotate(var(--bank, 0deg)); transition: transform .3s ease; width: 100%; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
+.rotom-label, .rotom-restore {
+  padding: 3px 8px;
+  border: 1px solid #596874;
+  border-radius: 8px 3px;
+  color: #e2edf2;
+  background: #101b28;
+  font: 600 11px/1.35 var(--font-heading);
+  white-space: nowrap;
+}
+.rotom-launcher:is(:hover,:focus-visible) .rotom-label { border-color: #75d0f5; }
+.rotom-roamer:is([data-behavior=idle],[data-behavior=wandering]) .rotom-float { animation: rotom-float 3s ease-in-out infinite alternate; }
+.rotom-roamer[data-behavior=dragging] .rotom-launcher { cursor: grabbing; }
+.rotom-roamer[data-behavior=dragging] img { transform: rotate(-7deg); }
+.rotom-bubble {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  right: 0;
+  width: max-content;
+  max-width: min(190px, 48vw);
+  padding: 8px 11px;
+  background: #132233;
+  border: 1px solid #508198;
+  border-radius: 9px 9px 2px 9px;
+  box-shadow: 0 4px 14px #03081285;
+  color: #eef8ff;
+  font: 500 12px/1.45 var(--font-sans, sans-serif);
+  pointer-events: none;
+}
+.rotom-roamer[data-side=left] .rotom-bubble { left: 0; right: auto; }
+.rotom-roamer[data-low=false] .rotom-bubble { top: calc(100% + 5px); bottom: auto; }
+.rotom-restore { position: fixed; z-index: 7; right: max(12px,env(safe-area-inset-right)); bottom: max(12px,env(safe-area-inset-bottom)); min-height: 44px; cursor: pointer; }
+.rotom-preferences { display: flex; justify-content: space-between; padding: 0 12px; background: #101923; border-top: 1px solid #293949; }
+.rotom-preferences button { min-height: 44px; padding: 0 6px; font: 500 12px var(--font-heading); color: #bdcddd; cursor: pointer; }
+.rotom-preferences button:hover { color: white; }
+@media(prefers-reduced-motion:reduce) { .rotom-roamer .rotom-launcher :is(img,.rotom-float) { animation: none; transform: none; transition: none; } }
+.rotom-avatar { flex:none;display:grid;place-items:center;position:relative;isolation:isolate;width:50px;height:44px; }
+.rotom-avatar::before { content:'';position:absolute;inset:8% 4%;z-index:-1;background:radial-gradient(ellipse,#38bdf84d,transparent 70%); }
+.rotom-avatar img {display:block;width:100%;height:100%;object-fit:contain;}
+.rotom-avatar[data-state=idle] img {animation:rotom-float 4s ease-in-out infinite alternate;}
+.rotom-avatar[data-state=responding] img {animation:rotom-answer .45s ease-out;}
+@keyframes rotom-float {to {transform:translateY(-3px) rotate(2deg)}}
+@keyframes rotom-answer {40%{transform:rotate(-5deg) translateY(-2px)}}
+.portfolio:has(.rotom-launcher) .companion-ground {padding-bottom:76px;}
+.rotom-panel { position:fixed;inset:auto max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;margin:0;box-sizing:border-box;width:min(420px,calc(100vw - 32px));height:min(590px,calc(var(--rotom-vh,100dvh) - 32px));max-width:none;max-height:none;padding:0;overflow:hidden;background:#0c1521;color:var(--color-ink);border:2px solid #97514f;border-top:4px solid #cf655b;border-radius:16px 6px 14px 6px;box-shadow:0 12px 50px #02050ab0; }
+.rotom-panel[open] {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;}
+.rotom-panel::backdrop {background:#050a1259;}
+.rotom-head {display:flex;align-items:center;gap:6px;padding:9px 8px;background:#22232e;border-bottom:1px solid #48424b;}
+.rotom-head > div {flex:1;min-width:0;}
+.rotom-head h2 {font:650 22px/1.1 var(--font-heading);letter-spacing:-.04em;}
+.rotom-head p {font-size:12px;color:#c1ccd6;line-height:1.4;}
+.rotom-head button,.rotom-compose button {flex:none;display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer;border-radius:4px;}
+.rotom-head button:hover,.rotom-prompts button:hover {background:#273542;}
+.rotom-toolbar {display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid #32414f;color:var(--color-electric);font:600 12px var(--font-heading);}
+.rotom-toolbar button {display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#ccd6de;cursor:pointer;}
+.rotom-toolbar button:first-child {margin-right:auto;color:var(--color-electric);}
+.rotom-message a {margin-right:12px;}
+.rotom-panel button:disabled {opacity:.45;cursor:default;}
+.rotom-scroll {min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#485965 #101925;padding:14px;}
+.rotom-message {margin-bottom:12px;border-left:2px solid #6ca5b8;padding:7px 10px;background:#14212d;overflow-wrap:anywhere;}
+.rotom-message strong {display:block;font:650 13px var(--font-heading);color:#9cddf1;}
+.rotom-message p {font-size:14px;line-height:1.55;margin-top:3px;white-space:pre-wrap;}
+.rotom-message[data-role=user] {margin-left:22px;border-color:#b3a169;background:#24262a;}
+.rotom-message[data-role=user] strong {color:#f3d77b;}
+.rotom-message small {display:block;margin-top:8px;color:#aec1cc;font-size:11px;}
+.rotom-message a {display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#9bdbf6;font:550 13px var(--font-heading);cursor:pointer;}
+.rotom-prompts {display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.rotom-prompts button {display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;min-height:44px;border:1px solid #3a4a59;border-radius:4px;padding:6px 8px;font-size:12px;line-height:1.4;color:#d4dfe9;cursor:pointer;}
+.rotom-prompts svg {flex:none;color:#94c6d9;}
+.rotom-compose {display:flex;gap:6px;padding:10px;border-top:1px solid #34434d;background:#111b27;}
+.rotom-compose input {width:100%;min-width:0;border:1px solid #4b5b66;border-radius:4px;background:#09131d;padding:9px;color:var(--color-ink);font-size:16px;}
+.rotom-compose button {background:var(--color-yellow);color:#152031;}
+@media(max-width:600px){.rotom-panel{top:calc(var(--rotom-top,0px) + 6px);right:5px;bottom:auto;width:calc(100% - 10px);height:calc(var(--rotom-vh,100dvh) - 12px);padding-bottom:env(safe-area-inset-bottom);}.rotom-head{gap:2px}.rotom-head .rotom-avatar{width:43px}.rotom-panel::backdrop{background:#050a12bb;}}
+@media(prefers-reduced-motion:reduce){.rotom-avatar img,.rotom-avatar::before{animation:none!important;}}
